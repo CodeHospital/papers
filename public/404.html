@@ -1,21 +1,23 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Page not found (404)</title>
+<title>صفحه پیدا نشد (۴۰۴)</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <!-- Self-contained on purpose: this page must work at any URL depth. -->
 <style>
+  @font-face { font-family: Vazirmatn; src: url("/fonts/vazirmatn.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
   * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; align-content: center; justify-items: center; gap: 1rem; padding: 2rem 1.25rem; background: #0e2f38; color: #fff; font: 400 1.125rem/1.5 Archivo, "Helvetica Neue", Arial, sans-serif; text-align: center; }
-  h1 { margin: 0; font-size: clamp(1.8rem, 6vw, 3rem); line-height: 1.1; letter-spacing: -0.02em; }
+  body { margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; align-content: center; justify-items: center; gap: 1rem; padding: 2rem 1.25rem; background: #0e2f38; color: #fff; font: 400 1.125rem/1.8 Vazirmatn, Tahoma, "Helvetica Neue", Arial, sans-serif; text-align: center; }
+  h1 { margin: 0; font-size: clamp(1.8rem, 6vw, 3rem); line-height: 1.4; }
   p { margin: 0; max-width: 32rem; color: #cfdee1; }
-  a { margin-top: 0.75rem; padding: 0.8rem 1.2rem; border-radius: 4px; background: #fff; color: #0e2f38; font-weight: 600; text-decoration: none; }
+  .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 0.75rem; }
+  a { padding: 0.8rem 1.2rem; border-radius: 4px; background: #fff; color: #0e2f38; font-weight: 600; text-decoration: none; }
   a:hover { text-decoration: underline; }
   a:focus-visible { outline: 3px solid #ff8350; outline-offset: 3px; }
-  svg { width: min(100%, 34rem); height: auto; }
+  svg { direction: ltr; width: min(100%, 34rem); height: auto; }
   .lost { animation: sneak 7s ease-in-out infinite; }
   .eyes { animation: look 7s steps(1) infinite; }
   .gate { animation: slam 7s ease-in infinite; }
@@ -31,12 +33,12 @@
 </style>
 </head>
 <body>
-<svg viewBox="0 0 520 220" role="img" aria-label="A small dot tries to roll through a gate. The gate shuts and it bounces back.">
+<svg viewBox="0 0 520 220" role="img" aria-label="نقطهٔ کوچکی می‌خواهد از دروازه رد شود. دروازه بسته می‌شود و نقطه به عقب پرت می‌شود.">
   <line x1="10" y1="182" x2="510" y2="182" stroke="#55777f" stroke-width="2"/>
   <g class="passed" fill="#ff8350"><circle cx="360" cy="164" r="16"/><circle cx="402" cy="164" r="16"/><circle cx="444" cy="164" r="16"/><circle cx="486" cy="164" r="16"/></g>
   <rect x="294" y="60" width="12" height="122" fill="#7599a2"/>
   <rect class="gate" x="276" y="84" width="10" height="97" rx="3" fill="#fff"/>
-  <text class="no" x="290" y="42" text-anchor="middle" fill="#fff" font-size="24" font-weight="700">Not you, number 404.</text>
+  <text class="no" direction="rtl" x="290" y="42" text-anchor="middle" fill="#fff" font-size="24" font-weight="700">تو نه، شمارهٔ ۴۰۴!</text>
   <g class="lost" style="transform-box: fill-box; transform-origin: center">
     <circle cx="100" cy="160" r="21" fill="#0e2f38" stroke="#7db0ff" stroke-width="3"/>
     <circle cx="92" cy="155" r="6" fill="#fff"/><circle cx="108" cy="155" r="6" fill="#fff"/>
@@ -44,8 +46,9 @@
     <path d="M93 169q7 -5 14 0" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
   </g>
 </svg>
-<h1>This page was not selected</h1>
-<p>The surrogate ranked 300 candidates and this address did not make the best 45. It may also just not exist (error 404).</p>
-<a href="/">Go to the paper</a>
+<h1>این صفحه انتخاب نشد</h1>
+<p>مدل جانشین ۳۰۰ نامزد را رتبه‌بندی کرد و این نشانی میان ۴۵ نامزد برتر نبود. شاید هم اصلاً وجود نداشته باشد (خطای ۴۰۴).</p>
+<p lang="en" dir="ltr">This page was not selected, or it does not exist (error 404).</p>
+<div class="links"><a href="/">رفتن به مقاله</a><a href="/en/" lang="en">Go to the paper</a></div>
 </body>
 </html>

@@ -2,6 +2,8 @@
 @font-face { font-family: "STIX Two Text"; src: url("fonts/stix-two-text.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
 @font-face { font-family: "STIX Two Text"; src: url("fonts/stix-two-text-italic.woff2") format("woff2"); font-weight: 400 700; font-style: italic; font-display: swap; }
 
+@font-face { font-family: "Vazirmatn"; src: url("fonts/vazirmatn.woff2") format("woff2"); font-weight: 400 800; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
+
 /* Method colors match the figures in the paper: orange, blue, grey. */
 :root {
   color-scheme: light dark;
@@ -55,7 +57,7 @@ main > .wrap, .band { padding-block: clamp(3.5rem, 8vw, 6rem); }
 .section-intro { max-width: 40rem; margin-bottom: 2.25rem; }
 .small { font-size: 0.975rem; color: var(--ink-soft); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.skip-link { position: fixed; inset: 0.5rem auto auto 0.5rem; z-index: 10; padding: 0.6rem 1rem; background: #fff; color: #0e2f38; transform: translateY(-200%); }
+.skip-link { position: fixed; inset-block-start: 0.5rem; inset-inline-start: 0.5rem; z-index: 10; padding: 0.6rem 1rem; background: #fff; color: #0e2f38; transform: translateY(-200%); }
 .skip-link:focus { transform: none; }
 
 .site-header { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding-inline: max(1.25rem, (100% - 70rem) / 2); background: var(--lake); color: #fff; font: 500 0.95rem/1 var(--sans); }
@@ -63,6 +65,8 @@ main > .wrap, .band { padding-block: clamp(3.5rem, 8vw, 6rem); }
 .site-header a:hover { text-decoration: underline; }
 .site-name { font-weight: 700; }
 .site-header nav { display: flex; gap: 1.5rem; }
+
+.site-header .language-link { font-size: 1.3rem; padding-block: 0.9rem; }
 
 .button { display: inline-flex; align-items: center; min-height: 2.9rem; padding: 0.6rem 1.15rem; border: 1px solid transparent; border-radius: 4px; background: var(--button); color: var(--button-ink); font: 600 1rem/1.2 var(--sans); text-decoration: none; cursor: pointer; }
 .button:hover { text-decoration: underline; }
@@ -89,7 +93,7 @@ h1 { font-size: clamp(2.35rem, 1.4rem + 3.7vw, 4rem); font-weight: 700; font-str
 .segments span { display: grid; place-items: center; min-height: 2.75rem; padding: 0.35rem 0.4rem; border-radius: 4px; font: 500 0.95rem/1.15 var(--sans); text-align: center; }
 .segments input:checked + span { background: var(--dot); color: #0e2f38; font-weight: 650; }
 .segments input:focus-visible + span { outline: 3px solid #fff; outline-offset: 2px; }
-#candidate-plot { display: block; width: 100%; height: auto; margin-block: 1rem; }
+#candidate-plot { direction: ltr; display: block; width: 100%; height: auto; margin-block: 1rem; }
 #candidate-plot circle { fill: transparent; stroke: #7599a2; stroke-width: 1.2; transition: fill 0.35s, stroke 0.35s, opacity 0.35s; }
 #candidate-plot circle.simulated { fill: var(--dot); stroke: #0e2f38; }
 #candidate-plot circle.absent { opacity: 0; }
@@ -113,7 +117,7 @@ h1 { font-size: clamp(2.35rem, 1.4rem + 3.7vw, 4rem); font-weight: 700; font-str
 .range-track::before { content: ""; position: absolute; top: 0.3rem; height: 0.5rem; left: var(--low); width: calc(var(--high) - var(--low)); border-radius: 0.25rem; background: color-mix(in srgb, var(--arm) 38%, transparent); }
 .range-track::after { content: ""; position: absolute; top: 0; left: calc(var(--median) - 0.55rem); width: 1.1rem; height: 1.1rem; border-radius: 50%; background: var(--arm); }
 .arm-s { --arm: var(--surrogate); } .arm-r { --arm: var(--random); } .arm-b { --arm: var(--standard); }
-.range-axis { display: flex; justify-content: space-between; margin-top: 0.5rem; font: 400 0.9rem/1.3 var(--sans); color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.range-axis { direction: ltr; display: flex; justify-content: space-between; margin-top: 0.5rem; font: 400 0.9rem/1.3 var(--sans); color: var(--ink-soft); font-variant-numeric: tabular-nums; }
 .chart-key { margin-top: 1.75rem; color: var(--ink-soft); }
 .findings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 3rem; margin-top: 2.5rem; }
 .findings p { margin: 0.4rem 0 0; }
@@ -154,11 +158,12 @@ main > .details { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2re
 .site-footer { background: var(--lake); color: #cfdee1; padding-block: 2rem; font: 400 0.95rem/1.5 var(--sans); }
 .site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; }
 .site-footer p { margin: 0; }
+.site-footer .privacy-note { flex-basis: 100%; max-width: 52rem; margin-top: 0.75rem; font-size: 0.875rem; }
 
 dialog { width: min(96vw, 100rem); max-width: none; max-height: 94dvh; padding: 1rem; border: 0; border-radius: 6px; background: var(--page); color: var(--ink); overscroll-behavior: contain; }
 dialog::backdrop { background: rgb(5 20 25 / 0.8); }
 dialog form { display: flex; justify-content: flex-end; margin-bottom: 0.75rem; }
-.dialog-scroll { overflow: auto; background: #fff; }
+.dialog-scroll { direction: ltr; overflow: auto; background: #fff; }
 .dialog-scroll img { display: block; width: auto; height: auto; max-width: 100%; max-height: 72dvh; margin-inline: auto; }
 dialog p { margin: 0.75rem 0 0; }
 html:has(dialog[open]) { overflow: hidden; }
@@ -179,3 +184,19 @@ html:has(dialog[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 @media (prefers-reduced-motion: reduce) { #candidate-plot circle { transition: none; } }
 @media (max-width: 30rem) { #candidate-plot text { font-size: 19px; } }
+
+/* Farsi: Vazirmatn for Persian letters, Archivo for Latin terms. Letter spacing would break joined letters. */
+html[lang="fa"] { --sans: "Vazirmatn", "Archivo", Tahoma, sans-serif; --serif: var(--sans); }
+html[lang="fa"] body { font-size: 1.0625rem; line-height: 1.9; }
+html[lang="fa"] :is(h1, h2) { letter-spacing: 0; }
+html[lang="fa"] h1 { font-size: clamp(2.1rem, 1.3rem + 3vw, 3.3rem); font-weight: 800; line-height: 1.35; }
+html[lang="fa"] h2 { line-height: 1.45; }
+html[lang="fa"] .subtitle { font-size: 1.125rem; line-height: 1.85; }
+html[lang="fa"] :is(.affiliation, .selector figcaption, .figure-grid figcaption, .small) { line-height: 1.75; }
+html[lang="fa"] .readout { line-height: 1.6; }
+html[lang="fa"] .steps h3::before { content: counter(step, persian) ". "; }
+html[lang="fa"] pre { direction: ltr; text-align: left; }
+.original-title { direction: ltr; text-align: left; font: 400 1rem/1.5 "Archivo", Arial, sans-serif; color: var(--ink-soft); }
+html[lang="fa"] :is(table, .readout strong, .range-value, .range-axis) { font-variant-numeric: normal; }
+.keep-together { white-space: nowrap; }
+.prose .keywords + .small { margin-top: 1rem; }

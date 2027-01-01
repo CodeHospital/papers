@@ -20,4 +20,5 @@ Unpublished manuscript. No journal reference or DOI yet. Code and logs will be p
 
 ## Pages
 
-- [Landing page](/): abstract, results, method, figures, limits and citation
+- [Farsi page (default)](/): abstract, results, method, figures, limits and citation
+- [English page](/en/): the same content in English

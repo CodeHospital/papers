@@ -78,16 +78,16 @@ function setUpCandidatePlot() {
   const standardOffspring = new Set(shuffle(candidates, random).slice(0, STANDARD_OFFSPRING_COUNT));
 
   const methods = {
-    surrogate: { simulated: new Set(rankCandidates(candidates).slice(0, SIMULATED_COUNT)), count: "45 of 300", quality: "0.986" },
-    random: { simulated: new Set(shuffle(candidates, random).slice(0, SIMULATED_COUNT)), count: "45 of 300", quality: "0.964" },
-    standard: { simulated: standardOffspring, generated: standardOffspring, count: "100 of 100", quality: "0.961" },
+    surrogate: { simulated: new Set(rankCandidates(candidates).slice(0, SIMULATED_COUNT)) },
+    random: { simulated: new Set(shuffle(candidates, random).slice(0, SIMULATED_COUNT)) },
+    standard: { simulated: standardOffspring, generated: standardOffspring },
   };
 
   plot.append(
     createSvgElement("line", { x1: 30, y1: 8, x2: 30, y2: 328 }),
     createSvgElement("line", { x1: 30, y1: 328, x2: 514, y2: 328 }),
-    createSvgElement("text", { x: 514, y: 352, "text-anchor": "end" }, "Higher cost"),
-    createSvgElement("text", { transform: "translate(18 8) rotate(-90)", "text-anchor": "end" }, "Less sediment"),
+    createSvgElement("text", { x: 514, y: 352, "text-anchor": "end" }, plot.dataset.costLabel),
+    createSvgElement("text", { transform: "translate(18 8) rotate(-90)", "text-anchor": "end" }, plot.dataset.reductionLabel),
   );
   const circles = candidates.map(({ cost, reduction }) => {
     const circle = createSvgElement("circle", { cx: 36 + cost * 474, cy: 322 - reduction * 312, r: 4.6 });
@@ -95,20 +95,20 @@ function setUpCandidatePlot() {
     return circle;
   });
 
-  function showMethod(name) {
-    const method = methods[name];
-    selector.dataset.arm = name;
+  function showMethod(option) {
+    const method = methods[option.value];
+    selector.dataset.arm = option.value;
     circles.forEach((circle, index) => {
       circle.classList.toggle("simulated", method.simulated.has(candidates[index]));
       circle.classList.toggle("absent", Boolean(method.generated) && !method.generated.has(candidates[index]));
     });
-    document.querySelector("#readout-count").textContent = method.count;
-    document.querySelector("#readout-quality").textContent = method.quality;
+    document.querySelector("#readout-count").textContent = option.dataset.count;
+    document.querySelector("#readout-quality").textContent = option.dataset.quality;
   }
 
-  selector.addEventListener("change", (event) => showMethod(event.target.value));
+  selector.addEventListener("change", (event) => showMethod(event.target));
   // Browsers can restore an earlier choice after a reload.
-  showMethod(selector.querySelector("input:checked").value);
+  showMethod(selector.querySelector("input:checked"));
 }
 
 function setUpFigureDialog() {
@@ -139,19 +139,38 @@ function setUpFigureDialog() {
 }
 
 function setUpCitationCopy() {
+  const button = document.querySelector("#copy-citation");
   const status = document.querySelector("#copy-status");
   const citation = document.querySelector("#bibtex");
-  document.querySelector("#copy-citation").addEventListener("click", async () => {
+
+  button.addEventListener("click", async () => {
+    let isCopied = false;
     try {
       await navigator.clipboard.writeText(citation.textContent);
-      status.textContent = "Copied";
+      isCopied = true;
     } catch {
+      // The clipboard API needs HTTPS. The older command also works on plain HTTP.
       getSelection().selectAllChildren(citation);
-      status.textContent = "Press Ctrl+C or ⌘C to copy";
+      isCopied = document.execCommand("copy");
     }
+    status.textContent = isCopied ? button.dataset.copied : button.dataset.copyFailed;
   });
+}
+
+// Tells relay.codehospital.com that the page was opened. It loads an image, so it needs
+// no cross-origin permission and a failure never affects the page.
+function reportPageOpened() {
+  const callbackUrl = document.querySelector('meta[name="relay-callback-url"]').content;
+  const visitorOptedOut = navigator.globalPrivacyControl === true || navigator.doNotTrack === "1";
+  if (!callbackUrl || visitorOptedOut) return;
+
+  const message = `Surrogate ranking paper opened (${document.documentElement.lang})`;
+  const isExternalVisit = document.referrer && new URL(document.referrer).origin !== location.origin;
+  const source = isExternalVisit ? `?source=${encodeURIComponent(document.referrer)}` : "";
+  new Image().src = `${callbackUrl}/${encodeURIComponent(message)}.png${source}`;
 }
 
 setUpCandidatePlot();
 setUpFigureDialog();
 setUpCitationCopy();
+reportPageOpened();

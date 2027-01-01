@@ -27,6 +27,8 @@ jobs:
       - name: Prepare the site
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
+          # Not a secret: every visitor can see this token in the published page.
+          RELAY_CALLBACK_TOKEN: f761b08c803bcb3d02e4713ecdd250a1
         run: scripts/prepare_site.sh "$SITE_URL" _site
       - uses: actions/upload-pages-artifact@v5
         with:
