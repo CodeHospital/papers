@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surrogate ranking, not fewer simulations: XGBoost prescreening in SWAT-coupled NSGA-II</title>
+<meta name="description" content="A budget-matched test of XGBoost prescreening in SWAT-coupled NSGA-II for placing best management practices. It reached standard NSGA-II quality with 48% fewer SWAT runs, and a random-selection control shows that the ranking is the cause.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0e2f38">
+<meta name="citation_title" content="Surrogate ranking, not fewer simulations: a budget-matched evaluation of XGBoost prescreening and surrogate-screened local search in SWAT-coupled NSGA-II for best management practice placement">
+<meta name="citation_author" content="Taraghi Delgarm, Razieh">
+<meta name="citation_author" content="Ahmadi, Mehdi">
+<meta name="citation_author" content="Mousavi, S. Jamshid">
+<meta name="citation_author_institution" content="Amirkabir University of Technology (Tehran Polytechnic)">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Surrogate ranking, not fewer simulations">
+<meta property="og:description" content="XGBoost prescreening reached standard NSGA-II quality with 48% fewer SWAT runs. A random-selection control shows that the ranking is the cause.">
+<!-- scripts/prepare_site.sh makes this URL absolute and adds the canonical link and og:url. -->
+<meta property="og:image" content="share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Surrogate ranking, not fewer simulations",
+  "name": "Surrogate ranking, not fewer simulations: a budget-matched evaluation of XGBoost prescreening and surrogate-screened local search in SWAT-coupled NSGA-II for best management practice placement",
+  "creativeWorkStatus": "Unpublished manuscript",
+  "inLanguage": "en",
+  "author": [
+    {"@type": "Person", "name": "Razieh Taraghi Delgarm", "affiliation": {"@id": "#aut"}},
+    {"@type": "Person", "name": "Mehdi Ahmadi", "affiliation": {"@id": "#aut"}},
+    {"@type": "Person", "name": "S. Jamshid Mousavi", "affiliation": {"@type": "CollegeOrUniversity", "@id": "#aut", "name": "Amirkabir University of Technology (Tehran Polytechnic)", "department": "Department of Civil and Environmental Engineering"}}
+  ],
+  "keywords": "SWAT, NSGA-II, surrogate-assisted evolutionary optimization, XGBoost, prescreening, local search, best management practices",
+  "contentLocation": {"@type": "Place", "name": "Miandoab plain, Lake Urmia basin, north-western Iran"}
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <a class="site-name" href="#top">Surrogate ranking</a>
+  <nav aria-label="Sections">
+    <a href="#results">Results</a>
+    <a href="#method">Method</a>
+    <a href="#figures">Figures</a>
+    <a href="#limits">Limits</a>
+    <a href="#cite">Cite</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <h1>Surrogate ranking, not fewer simulations</h1>
+        <p class="subtitle">A budget-matched evaluation of XGBoost prescreening and surrogate-screened local search in SWAT-coupled NSGA-II for best management practice placement</p>
+        <p class="authors">Razieh Taraghi Delgarm, Mehdi Ahmadi, S. Jamshid Mousavi</p>
+        <p class="affiliation">Department of Civil and Environmental Engineering, Amirkabir University of Technology (Tehran Polytechnic), Iran</p>
+        <p class="actions">
+          <a class="button" href="#abstract">Read the abstract</a>
+          <a class="button button-quiet" href="#cite">Cite this paper</a>
+        </p>
+      </div>
+
+      <figure class="selector">
+        <fieldset>
+          <legend>Which candidate plans get a SWAT run?</legend>
+          <div class="segments">
+            <label><input type="radio" name="arm" value="surrogate" checked><span>Surrogate ranking</span></label>
+            <label><input type="radio" name="arm" value="random"><span>Random</span></label>
+            <label><input type="radio" name="arm" value="standard"><span>Standard NSGA-II</span></label>
+          </div>
+        </fieldset>
+        <svg id="candidate-plot" viewBox="0 0 520 360" role="img" aria-label="Schematic of one generation. Each dot is a candidate plan, placed by cost and sediment reduction. Filled dots are simulated in SWAT."></svg>
+        <div class="readout" aria-live="polite">
+          <p><strong id="readout-count">45 of 300</strong> candidates sent to SWAT per generation</p>
+          <p><strong id="readout-quality">0.986</strong> median front quality after 5,372 SWAT runs</p>
+        </div>
+        <figcaption>Schematic with synthetic points and two of the three objectives. Front quality is the hypervolume measured in the paper; higher is better.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap lead" id="abstract">
+    <h2>Abstract</h2>
+    <div class="prose">
+      <p>Surrogate models can cut the cost of coupling the Soil and Water Assessment Tool (SWAT) with evolutionary optimizers that place best management practices (BMPs), but their benefit is usually judged at each run’s own stopping point, which confounds the surrogate with run length and with simulating fewer plans per generation. We embedded per-objective XGBoost regressors in a SWAT-coupled NSGA-II for the Miandoab plain, Iran (144 hydrologic response units, five practices, three objectives). The surrogate ranks 300 candidate offspring per generation and SWAT simulates only the best 45; a rank-correlation gate guards against an unreliable surrogate, and every archived plan is a true SWAT evaluation. A control that simulates 45 random candidates from the pool and standard NSGA-II were each run with five seeds.</p>
+      <p>At a matched budget of 5,372 SWAT runs, prescreening reached a median hypervolume of 0.986, 2.6% above NSGA-II (0.961), and exceeded both NSGA-II and the control (0.964) in every seed (Holm-adjusted p = 0.016). It reached NSGA-II quality with 48% fewer SWAT runs and in half the time. The control matched NSGA-II, so the gain comes from the ranking, not from simulating fewer offspring. In a fixed-budget extension to 10,000 runs, surrogate screening of local-search neighbors nearly doubled the share of improving neighbors but brought no gain over random picks (0.9878 against 0.9885), and local search added no measurable gain to prescreening (1.001 against 1.000). The surrogate is most beneficial where it chooses which offspring to simulate.</p>
+      <p class="keywords"><strong>Keywords:</strong> SWAT; NSGA-II; surrogate-assisted evolutionary optimization; XGBoost; prescreening; local search; best management practices</p>
+    </div>
+  </section>
+
+  <section class="band" id="results">
+    <div class="wrap">
+      <h2>The same quality with 48% fewer SWAT runs</h2>
+      <p class="section-intro">All three methods share the SWAT model, the optimizer, the starting plans and the seeds. They differ only in which offspring are simulated, and how many.</p>
+
+      <div class="charts">
+        <figure class="range-chart">
+          <h3>SWAT runs to reach standard NSGA-II quality</h3>
+          <p class="chart-note">Fewer is better. Target hypervolume 0.9613.</p>
+          <div class="range-rows">
+            <div class="range-row arm-s" style="--low:21.4%;--high:41.2%;--median:34.5%"><span class="range-label">Surrogate ranking</span><span class="range-value">2,758</span><span class="range-track" aria-hidden="true"></span><span class="visually-hidden">range 1,713 to 3,295</span></div>
+            <div class="range-row arm-r" style="--low:40.7%;--high:73.4%;--median:55.1%"><span class="range-label">Random selection</span><span class="range-value">4,404</span><span class="range-track" aria-hidden="true"></span><span class="visually-hidden">range 3,256 to 5,869</span></div>
+            <div class="range-row arm-b" style="--low:35.8%;--high:87.1%;--median:66.3%"><span class="range-label">Standard NSGA-II</span><span class="range-value">5,300</span><span class="range-track" aria-hidden="true"></span><span class="visually-hidden">range 2,867 to 6,964</span></div>
+          </div>
+          <div class="range-axis" aria-hidden="true"><span>0</span><span>4,000</span><span>8,000</span></div>
+        </figure>
+
+        <figure class="range-chart">
+          <h3>Front quality at 5,372 SWAT runs</h3>
+          <p class="chart-note">Higher is better. Hypervolume, axis starts at 0.95.</p>
+          <div class="range-rows">
+            <div class="range-row arm-s" style="--low:63.8%;--high:96%;--median:72%"><span class="range-label">Surrogate ranking</span><span class="range-value">0.986</span><span class="range-track" aria-hidden="true"></span><span class="visually-hidden">range 0.9819 to 0.9980</span></div>
+            <div class="range-row arm-r" style="--low:12.8%;--high:51.2%;--median:27.4%"><span class="range-label">Random selection</span><span class="range-value">0.964</span><span class="range-track" aria-hidden="true"></span><span class="visually-hidden">range 0.9564 to 0.9756</span></div>
+            <div class="range-row arm-b" style="--low:4.8%;--high:53.6%;--median:22.6%"><span class="range-label">Standard NSGA-II</span><span class="range-value">0.961</span><span class="range-track" aria-hidden="true"></span><span class="visually-hidden">range 0.9524 to 0.9768</span></div>
+          </div>
+          <div class="range-axis" aria-hidden="true"><span>0.95</span><span>0.975</span><span>1.00</span></div>
+        </figure>
+      </div>
+      <p class="chart-key">Dots and numbers are medians over five seeds. Bars show the full range.</p>
+
+      <div class="findings">
+        <div>
+          <h3>The ranking is the cause</h3>
+          <p>The random control also simulates 45 of 300 candidates. It performed like standard NSGA-II, with a median difference of 0.003. Simulating fewer offspring brought no detectable gain by itself.</p>
+        </div>
+        <div>
+          <h3>The whole front moves</h3>
+          <p>When the fronts of all runs are pooled, 96.5% of the plans that no other plan beats come from surrogate ranking: 544 of 564.</p>
+        </div>
+        <div>
+          <h3>Time falls with the runs</h3>
+          <p>Median time to the target fell from 4.0 to 2.1 hours on one workstation. Retraining did not measurably raise the cost per run.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap split" id="budget">
+    <div>
+      <h2>What a budget buys on the Miandoab plain</h2>
+      <p>The largest gains are at low cost. A 25% lower sediment load costs a median of $0.38 million per year with surrogate ranking, against $0.54 million with standard NSGA-II.</p>
+      <p>At high budgets the best single plans become similar.</p>
+      <p class="small">Costs come from general engineering sources, not local prices. Use them to compare methods, not to plan spending.</p>
+    </div>
+    <div class="table-wrapper" role="region" aria-labelledby="budget-caption" tabindex="0">
+      <table>
+        <caption id="budget-caption">Largest sediment load reduction within an annual budget (%, median over seeds)</caption>
+        <thead>
+          <tr><th scope="col">Annual budget</th><th scope="col">Surrogate</th><th scope="col">Random</th><th scope="col">Standard</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">$0.5 million</th><td class="best">27.6</td><td>22.2</td><td>24.7</td></tr>
+          <tr><th scope="row">$1 million</th><td class="best">29.2</td><td>27.0</td><td>27.5</td></tr>
+          <tr><th scope="row">$2 million</th><td class="best">30.8</td><td>29.4</td><td>29.5</td></tr>
+          <tr><th scope="row">$5 million</th><td class="best">32.0</td><td>31.8</td><td>31.5</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="wrap" id="method">
+    <h2>The surrogate only picks which plans are simulated</h2>
+    <p class="section-intro">A plan gives each of 144 land units one of five practices, or none. That makes about 10<sup>112</sup> possible plans, and each one takes a SWAT run to evaluate. Every plan in the results has had that run, so none rests on a prediction.</p>
+    <ol class="steps">
+      <li><h3>Learn</h3><p>Every three generations, three XGBoost models retrain on plans that SWAT has already simulated. There is one model each for flow, sediment and cost.</p></li>
+      <li><h3>Propose</h3><p>Crossover and mutation make 300 candidate plans from a population of 100.</p></li>
+      <li><h3>Check</h3><p>Each model must rank recent held-out plans with a correlation of at least 0.60. If one fails, selection is random for that generation. In these runs, none failed.</p></li>
+      <li><h3>Simulate</h3><p>The best 45 go to SWAT. Plans that were simulated before come from a cache at no cost.</p></li>
+    </ol>
+  </section>
+
+  <section class="band" id="local-search">
+    <div class="wrap split">
+      <div>
+        <h2>Good ranking does not help everywhere</h2>
+        <p>The same surrogate was also used to choose neighbors in a local search around the best plans. It ranked them well, and more of them improved on their starting plan.</p>
+        <p>The final fronts were no better than with random picks. An improved neighbor sits close to a plan that is already on the front, so it adds little.</p>
+        <p>With a budget of 10,000 runs, prescreening alone did as well as prescreening with local search.</p>
+      </div>
+      <div class="table-wrapper" role="region" aria-labelledby="local-caption" tabindex="0">
+        <table>
+          <caption id="local-caption">Local search on standard NSGA-II, 10,000 SWAT runs</caption>
+          <thead><tr><th scope="col">Neighbors picked by</th><th scope="col">Improving neighbors*</th><th scope="col">Mean final hypervolume</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Surrogate</th><td>61%</td><td>0.9878</td></tr>
+            <tr><th scope="row">Random</th><td>35%</td><td>0.9885</td></tr>
+          </tbody>
+        </table>
+        <p class="small">* One seed, 840 neighbors each. Hypervolume is the mean of five seeds.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="figures">
+    <h2>Figures</h2>
+    <p class="section-intro">Select a figure to enlarge it. In the figures, S is surrogate ranking, R is random selection and B is standard NSGA-II.</p>
+    <div class="figure-grid">
+      <figure><a href="figures/figure-1.webp" target="_blank" rel="noopener"><img src="figures/figure-1.webp" width="1800" height="1265" loading="lazy" alt="Flow charts of the study design and of one generation of the surrogate method"></a><figcaption><strong>Fig. 1.</strong> Study design, and one generation of the surrogate method.</figcaption></figure>
+      <figure><a href="figures/figure-2.webp" target="_blank" rel="noopener"><img src="figures/figure-2.webp" width="1443" height="721" loading="lazy" alt="Maps of the Miandoab plain with rivers, elevation and land cover, south of Lake Urmia"></a><figcaption><strong>Fig. 2.</strong> The Miandoab plain in the Lake Urmia basin, north-western Iran.</figcaption></figure>
+      <figure><a href="figures/figure-3.webp" target="_blank" rel="noopener"><img src="figures/figure-3.webp" width="1800" height="725" loading="lazy" alt="Line charts of hypervolume against SWAT runs; surrogate ranking lies above both other methods"></a><figcaption><strong>Fig. 3.</strong> Hypervolume against SWAT runs for the three methods and the seven ablations.</figcaption></figure>
+      <figure><a href="figures/figure-4.webp" target="_blank" rel="noopener"><img src="figures/figure-4.webp" width="1800" height="650" loading="lazy" alt="Dot plots of results for each of the five seeds in the three methods"></a><figcaption><strong>Fig. 4.</strong> Results for each seed. Bars are medians.</figcaption></figure>
+      <figure><a href="figures/figure-5.webp" target="_blank" rel="noopener"><img src="figures/figure-5.webp" width="1800" height="749" loading="lazy" alt="Scatter plots of sediment and flow reduction against annual cost for the three methods"></a><figcaption><strong>Fig. 5.</strong> Sediment and flow reduction against annual cost at the matched budget.</figcaption></figure>
+      <figure><a href="figures/figure-6.webp" target="_blank" rel="noopener"><img src="figures/figure-6.webp" width="1800" height="834" loading="lazy" alt="Stacked bars of the dominant practice in the plans of each method"></a><figcaption><strong>Fig. 6.</strong> Dominant practice in the plans on each front.</figcaption></figure>
+      <figure><a href="figures/figure-7.webp" target="_blank" rel="noopener"><img src="figures/figure-7.webp" width="1800" height="842" loading="lazy" alt="Hypervolume up to 10,000 SWAT runs, and share of improving neighbors against hypervolume gain"></a><figcaption><strong>Fig. 7.</strong> Runs with a fixed budget of 10,000, with and without local search.</figcaption></figure>
+      <figure><a href="figures/figure-8.webp" target="_blank" rel="noopener"><img src="figures/figure-8.webp" width="1800" height="1255" loading="lazy" alt="Step lines of the largest sediment load reduction found within each annual cost for four methods"></a><figcaption><strong>Fig. 8.</strong> Sediment load reduction against annual cost, without waterways in the river reaches. Colors differ from the other figures.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="band" id="limits">
+    <div class="wrap split">
+      <div>
+        <h2>Limits of the evidence</h2>
+        <p>The method can be used on any watershed. The size of the gain should be measured again on each new one.</p>
+      </div>
+      <ul class="limits">
+        <li><strong>One watershed, five seeds.</strong> Statistical tests on groups this small can confirm only complete or near-complete separation.</li>
+        <li><strong>The safety check was never triggered.</strong> Its value with a poor surrogate is still to be shown.</li>
+        <li><strong>No comparison with other surrogate methods.</strong> The study asks what causes the gain, not which surrogate is best.</li>
+        <li><strong>Lower streamflow counts as a benefit here.</strong> For Lake Urmia, less inflow is a cost. A management study should reverse or limit this objective.</li>
+        <li><strong>Reductions are model estimates.</strong> They depend on how SWAT represents each practice. Compute them again before using them for planning.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap split" id="cite">
+    <div>
+      <h2>Cite this paper</h2>
+      <p>This is an unpublished manuscript. The journal reference and DOI will be added here when they exist.</p>
+      <button class="button" id="copy-citation" type="button">Copy BibTeX</button>
+      <span id="copy-status" role="status"></span>
+    </div>
+    <pre id="bibtex" tabindex="0" aria-label="BibTeX entry">@unpublished{taraghidelgarm_surrogate_ranking,
+  title  = {Surrogate ranking, not fewer simulations:
+            a budget-matched evaluation of {XGBoost}
+            prescreening and surrogate-screened local
+            search in {SWAT}-coupled {NSGA-II} for best
+            management practice placement},
+  author = {Taraghi Delgarm, Razieh and Ahmadi, Mehdi
+            and Mousavi, S. Jamshid},
+  note   = {Unpublished manuscript}
+}</pre>
+  </section>
+
+  <section class="wrap details" id="about">
+    <div>
+      <h2>Data and code</h2>
+      <p>The code, the logs of all runs and the scripts for every table and figure are in a private Zenodo repository. It will be made public when the paper is accepted.</p>
+    </div>
+    <div>
+      <h2>Contact</h2>
+      <p>Corresponding author: Mehdi Ahmadi<br><a href="mailto:mehdi.ahmadi@aut.ac.ir">mehdi.ahmadi@aut.ac.ir</a></p>
+    </div>
+    <div>
+      <h2>Funding and interests</h2>
+      <p>This research received no specific grant. The authors declare no competing interests.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Razieh Taraghi Delgarm, Mehdi Ahmadi and S. Jamshid Mousavi. Amirkabir University of Technology.</p>
+    <p><a href="#top">Back to top</a></p>
+  </div>
+</footer>
+
+<dialog id="figure-dialog" closedby="any" aria-label="Enlarged figure">
+  <form method="dialog"><button class="button" type="submit">Close</button></form>
+  <div class="dialog-scroll" tabindex="0"><img alt=""></div>
+  <p></p>
+</dialog>
+
+<script src="script.js" defer></script>
+</body>
+</html>

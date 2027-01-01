@@ -1,0 +1,23 @@
+# Surrogate ranking, not fewer simulations
+
+> Landing page for an unpublished manuscript: "Surrogate ranking, not fewer simulations: a budget-matched evaluation of XGBoost prescreening and surrogate-screened local search in SWAT-coupled NSGA-II for best management practice placement".
+
+Authors: Razieh Taraghi Delgarm, Mehdi Ahmadi (corresponding, mehdi.ahmadi@aut.ac.ir), S. Jamshid Mousavi. Department of Civil and Environmental Engineering, Amirkabir University of Technology (Tehran Polytechnic), Iran.
+
+## Key facts
+
+- Case study: Miandoab plain, Lake Urmia basin, Iran. 144 hydrologic response units, five practices, three objectives (flow reduction, sediment reduction, cost).
+- Method: three XGBoost regressors rank 300 candidate offspring per generation. SWAT simulates the best 45. Every archived plan is a true SWAT evaluation.
+- At a matched budget of 5,372 SWAT runs, median hypervolume over five seeds: surrogate ranking 0.986, random-selection control 0.964, standard NSGA-II 0.961 (Holm-adjusted p = 0.016 for both primary contrasts).
+- Median SWAT runs to reach standard NSGA-II quality (hypervolume 0.9613): 2,758 against 5,300, which is 48% fewer.
+- The random control matched NSGA-II, so the gain is attributed to the ranking, not to simulating fewer offspring.
+- At 10,000 runs, surrogate-screened local search gave no gain over random neighbor picks (0.9878 against 0.9885). Prescreening with local search (1.001) matched prescreening alone (1.000).
+- Limits: one watershed, five seeds, no comparison with other surrogate-assisted algorithms, costs not calibrated to local prices.
+
+## Status
+
+Unpublished manuscript. No journal reference or DOI yet. Code and logs will be public on Zenodo on acceptance.
+
+## Pages
+
+- [Landing page](/): abstract, results, method, figures, limits and citation

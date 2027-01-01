@@ -1,0 +1,4 @@
+# The unpublished manuscript must not go into a public repository.
+*.docx
+_site/
+.DS_Store
